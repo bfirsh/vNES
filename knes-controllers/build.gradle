@@ -1,0 +1,79 @@
+/*
+ *
+ *  * Copyright (C) 2025 Artur Skowroński
+ *  * This file is part of kNES, a fork of vNES (GPLv3) rewritten in Kotlin.
+ *  *
+ *  * vNES was originally developed by Brian F. R. (bfirsh) and released under the GPL-3.0 license.
+ *  * This project is a reimplementation and extension of that work.
+ *  *
+ *  * kNES is licensed under the GNU General Public License v3.0.
+ *  * See the LICENSE file for more details.
+ *
+ */
+
+plugins {
+    id 'java'
+    id 'org.jetbrains.kotlin.jvm'
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://jitpack.io' }
+}
+
+dependencies {
+    implementation project(':knes-emulator')
+    api "com.badlogicgames.gdx:gdx:1.14.0"
+    api "com.badlogicgames.gdx:gdx-backend-lwjgl3:1.14.0"
+    api "com.badlogicgames.gdx:gdx-platform:1.14.0:natives-desktop"
+    api "com.badlogicgames.gdx-controllers:gdx-controllers-desktop:2.2.4"
+    implementation 'org.hid4java:hid4java:0.8.0'
+    implementation 'net.java.dev.jna:jna:5.18.1'
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'io.kotest:kotest-runner-junit5:6.1.4'
+    testImplementation 'io.kotest:kotest-assertions-core:6.1.4'
+}
+
+kotlin {
+    jvmToolchain(11)
+}
+
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+    kotlinOptions {
+        jvmTarget = '11'
+        apiVersion = '2.3'
+        languageVersion = '2.3'
+    }
+}
+
+sourceSets {
+    main {
+        kotlin {
+            srcDirs = ['src/main/kotlin', 'src/main/java']
+        }
+        java {
+            srcDirs = ['src/main/java']
+        }
+        resources {
+            srcDirs = ['src/main/resources']
+        }
+    }
+    test {
+        kotlin {
+            srcDirs = ['src/test/kotlin']
+        }
+    }
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(11)
+    }
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+}
+
+test {
+    useJUnitPlatform()
+}
